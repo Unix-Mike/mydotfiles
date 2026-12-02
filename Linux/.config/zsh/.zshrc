@@ -18,19 +18,7 @@ setopt vi
 setopt CORRECT
 setopt NUMERIC_GLOB_SORT
 
-ZSH_THEME="re5et" # My normal theme
-
 DISABLE_UPDATE_PROMPT="true"
-
-# Plugin descriptions
-#   git         Adds lots of git short cuts to your aliases
-#   aliases     Prints a nice list of all defined aliases. 'acs' is the command. Or 'acs vim' show vim aliases.
-plugins=(
-	git
-  aliases
-)
-
-source $ZSH/oh-my-zsh.sh
 
 if [ -f ~/.aliases ]; then
     . ~/.aliases
@@ -44,6 +32,9 @@ fi
 bindkey -v
 export KEYTIMEOUT=1
 
+# zoxide init
+eval "$(zoxide init zsh)"
+
 # Mike settings for lf icons
 if [ -f ~/.lf-settings ]; then
     . ~/.lf-settings
@@ -53,7 +44,14 @@ source <(fzf --zsh)
 
 # New prompt.  Make sure to install starship
 ##  export STARSHIP_CONFIG="${HOME}/.config/starship/starship.toml"
-eval "$(starship init zsh)"
+if [[ -n $DISPLAY ]];
+then
+  # GUI prompt
+  eval "$(starship init zsh)"
+else
+  # Console prompt
+  PS1='%F{green} %n%f%F{red}@%f%F{yellow}%m%f %F{#7100AF}%/%f $ '
+fi
 
 source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.plugin.zsh
 source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh

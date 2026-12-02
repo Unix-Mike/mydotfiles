@@ -65,15 +65,15 @@
 # Begin FUNCTIONS
 
 function src {
-    source /home/mstuder/.bash_aliases
-    source /home/mstuder/.zshrc
+    source /home/mstuder/.aliases
+    source $XDG_CONFIG_HOME/zsh/.zshrc
     }
 
 function sping {
     if ping -W 5 -c1 "$1" ; then
-      mpg123 -q ~/Sounds/deepsonar.mp3
+      mpv --no-video --really-quiet ~/Sounds/deepsonar.mp3
     else :
-      mpg123 -q ~/Sounds/Explosion1.mp3
+      mpv --no-video --really-quiet ~/Sounds/Explosion1.mp3
     fi
     }
 

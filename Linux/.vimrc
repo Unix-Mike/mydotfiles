@@ -56,11 +56,11 @@ autocmd InsertLeave * call ToggleNumbersOn()
 
 " Color Schemes
 " colorscheme Chasing_Logic
-" colorscheme darkblue
+colorscheme darkblue
 " colorscheme onedark
 " colorscheme mike
 " colorscheme void
-colorscheme woju
+" colorscheme woju
 
 " Put code comments in italics
 highlight Comment cterm=italic
@@ -103,24 +103,14 @@ let g:lightline = {
       \ }
 set noshowmode
 
-" LSP section
+" LSP section which is now handled by ALE
 filetype plugin on
 " Turn off document diagnostics so ALE can do it
 let g:lsp_diagnostics_enabled = 0
-" Copied (almost) directly from the vim-lsp docs:
-function! s:on_lsp_buffer_enabled() abort
-  setlocal omnifunc=lsp#complete
-  setlocal signcolumn=yes
-  if exists('+tagfunc') | setlocal tagfunc=lsp#tagfunc | endif
-
-  let g:lsp_format_sync_timeout = 1000
-  autocmd! BufWritePre *.rs,*.go call execute('LspDocumentFormatSync')
-endfunction
-
-augroup lsp_install
-  au!
-  " call s:on_lsp_buffer_enabled (set the lsp shortcuts) when an lsp server
-  " is registered for a buffer.
-  autocmd User lsp_buffer_enabled call s:on_lsp_buffer_enabled()
-augroup END
+" Only put errors on status line at bottom of page
+let g:ale_virtualtext_cursor = 0
+" Mark each error line with icon
+let g:ale_set_signs = 1
+" This did not work well but leaving it for later research
+" let g:ale_echo_msg_format = '%code: %s'
 

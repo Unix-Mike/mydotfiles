@@ -1,0 +1,42 @@
+if [ -z "$XDG_CONFIG_HOME" ]; then
+    export XDG_CONFIG_HOME="$HOME/.config"
+fi
+
+if [ -f "$XDG_CONFIG_HOME/bash/.bash_aliases" ]; then
+    . "$XDG_CONFIG_HOME/bash/.bash_aliases"
+fi
+
+if [ -f "$HOME/.eso_aliases" ]; then
+    . "$HOME/.eso_aliases"
+fi
+
+if ! shopt -oq posix; then
+  if [ -f /usr/share/bash-completion/bash_completion ]; then
+    . /usr/share/bash-completion/bash_completion
+  elif [ -f /etc/bash_completion ]; then
+    . /etc/bash_completion
+  fi
+fi
+
+# zoxide init
+eval "$(zoxide init bash)"
+
+# Mike settings for lf icons
+if [ -f "$HOME"/.lf-settings ]; then
+    . "$HOME"/.lf-settings
+fi
+
+source <(fzf --bash)
+
+# New prompt.  Make sure to install starship
+##  export STARSHIP_CONFIG="${HOME}/.config/starship/starship.toml"
+if [ -n "$DISPLAY" ];
+then
+  # GUI prompt
+  eval "$(starship init bash)"
+else
+  # Console prompt
+  PS1='%F{green} %n%f%F{red}@%f%F{yellow}%m%f %F{#7100AF}%/%f $ '
+fi
+
+
